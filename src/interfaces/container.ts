@@ -17,6 +17,7 @@
 import {
   AdvanceIterationStatusUseCase,
   CreateIterationUseCase,
+  CreateTransactionUseCase,
   DeleteIterationUseCase,
   GetIterationUseCase,
   ListIterationsUseCase,
@@ -26,10 +27,12 @@ import { IterationDomainService } from '@/domain/index';
 import {
   CryptoUuidService,
   InMemoryIterationRepository,
+  InMemoryTransactionRepository,
 } from '@/infrastructure/index';
 
 // ── Infrastructure singletons ─────────────────────────────────────────────
 const iterationRepository = new InMemoryIterationRepository();
+const transactionRepository = new InMemoryTransactionRepository();
 const uuidService = new CryptoUuidService();
 
 // ── Domain services ───────────────────────────────────────────────────────
@@ -53,3 +56,6 @@ export const makeDeleteIterationUseCase = (): DeleteIterationUseCase =>
 
 export const makeAdvanceIterationStatusUseCase = (): AdvanceIterationStatusUseCase =>
   new AdvanceIterationStatusUseCase(iterationRepository);
+
+export const makeCreateTransactionUseCase = (): CreateTransactionUseCase =>
+  new CreateTransactionUseCase(transactionRepository, uuidService);
