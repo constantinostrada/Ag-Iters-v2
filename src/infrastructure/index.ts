@@ -3,4 +3,5 @@
  */
 
 export { InMemoryIterationRepository } from './repositories/InMemoryIterationRepository';
+export { InMemoryTransactionRepository } from './repositories/InMemoryTransactionRepository';
 export { CryptoUuidService } from './services/CryptoUuidService';
